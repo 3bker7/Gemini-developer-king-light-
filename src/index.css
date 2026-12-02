@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: "Cairo", sans-serif;
+    font-weight: 600;
+    color: #2B2118;
+    background-color: #0E3A34;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 800;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.tabular-nums-latin {
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Ticker marquee animation (RTL right-to-left scrolling) */
+@keyframes ticker-scroll-rtl {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.ticker-track {
+  display: inline-block;
+  white-space: nowrap;
+  animation: ticker-scroll-rtl 22s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* Toast slide-in animation */
+@keyframes toast-slide-in {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-enter {
+  animation: toast-slide-in 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Parchment panel style */
+.parchment-panel {
+  background-color: #FBF3DF;
+  border: 1px solid #E3D3AC;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(10, 32, 28, 0.18);
+}
+
+/* Thin scrollbar for parchment panels */
+.parchment-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.parchment-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.parchment-scroll::-webkit-scrollbar-thumb {
+  background: #D5C090;
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track,
+  .toast-enter {
+    animation: none !important;
+  }
+}
